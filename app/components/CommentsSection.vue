@@ -36,5 +36,22 @@ const isLoading = computed(() => status.value === 'idle' || status.value === 'pe
         Spróbuj ponownie
       </button>
     </div>
+
+    <p v-else-if="comments.length === 0" class="text-gray-500 m-0">
+      Brak komentarzy do tego zdjęcia. Bądź pierwszy!
+    </p>
+
+    <ul v-else class="list-none m-0 p-0 flex flex-col gap-6">
+      <li v-for="comment in comments" :key="comment.id">
+        <div class="flex items-center gap-3 mb-2">
+          <img :src="comment.avatar" alt="" class="w-10 h-10 rounded-full object-cover" />
+          <div>
+            <p class="text-sm font-semibold m-0">{{ comment.author }}</p>
+            <p class="text-xs text-gray-500 m-0">{{ comment.createdAt }}</p>
+          </div>
+        </div>
+        <p class="text-gray-700 m-0">{{ comment.content }}</p>
+      </li>
+    </ul>
   </section>
 </template>
