@@ -1,21 +1,21 @@
 <script setup lang="ts">
 interface Comment {
-    id: string,
-    photoId: string,
-    author: string,
-    avatar: string,
-    content: string,
-    createdAt: string
+  id: string
+  photoId: string
+  author: string
+  avatar: string
+  content: string
+  createdAt: string
 }
 
 const props = defineProps<{
-    photoId: string
+  photoId: string
 }>()
 
 const { data } = await useFetch<Comment[]>('/api/comments.json', { server: false })
 
 const comments = computed(() => {
-    return data.value?.filter((comment) => comment.photoId === props.photoId) ?? []
+  return data.value?.filter((comment) => comment.photoId === props.photoId) ?? []
 })
 </script>
 
